@@ -16,14 +16,16 @@ else
 fi
 
 rm -rf "$DATA_DIR"
-mkdir -p "$DATA_DIR" "$DATA_DIR/logs" "$DATA_DIR/Plugins/BagelRedirect"
+mkdir -p "$DATA_DIR" "$DATA_DIR/logs"
 
 cp -f "$ROOT/bin/Cuberite" "$DATA_DIR/Cuberite"
 chmod +x "$DATA_DIR/Cuberite"
 for d in Protocol Plugins Prefabs; do
   cp -a "$ROOT/$d" "$DATA_DIR/$d"
 done
-cp -a "$ROOT/Plugins/BagelRedirect" "$DATA_DIR/Plugins/BagelRedirect"
+mkdir -p "$DATA_DIR/Plugins/BagelRedirect"
+cp -a "$ROOT/Plugins/BagelRedirect/." "$DATA_DIR/Plugins/BagelRedirect/"
+test -f "$DATA_DIR/Plugins/BagelRedirect/main.lua"
 for f in items.ini monsters.ini crafting.txt furnace.txt brewing.txt favicon.png; do
   if [[ -f "$ROOT/$f" ]]; then
     cp -f "$ROOT/$f" "$DATA_DIR/$f"
